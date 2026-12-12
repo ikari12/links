@@ -2,344 +2,855 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Ikari Hisashi — 登山 × 運動生理学 × AI</title>
-<meta name="description" content="運動生理学データで山を科学する登山者．自作ツールと検証記事のリンク集．">
-<meta property="og:title" content="Ikari Hisashi — 登山 × 運動生理学 × AI">
-<meta property="og:description" content="運動生理学データで山を科学する登山者．自作ツールと検証記事のリンク集．">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikari Hisashi（錠 尚史）— 山を一緒に歩く「こまち」と登山・歩き方の実践ノート</title>
+<meta name="description" content="下りで膝を痛めず，後半もバテずに山を楽しむために．118回の山歩きで確かめた歩き方・ペース配分・補給の工夫を，登山相棒AI「こまち」と読み物でお届けしています．">
+<meta property="og:title" content="Ikari Hisashi（錠 尚史）— 山を一緒に歩く「こまち」と登山・歩き方の実践ノート">
+<meta property="og:description" content="下りで膝を痛めず，後半もバテずに山を楽しむために．118回の山歩きで確かめた歩き方・ペース配分・補給の工夫を，登山相棒AI「こまち」と読み物でお届けしています．">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikari12.github.io/links/">
+<meta property="og:image" content="https://cairn.alpin.run/static/images/karte_preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-warm: #faf6ee;
+    --bg-card: #ffffff;
+    --bg-subcard: #fdfbf7;
+    --text-main: #27272a;
+    --text-sub: #52525b;
+    --text-muted: #71717a;
+    --border-warm: #ebdcc9;
+    --border-card: #e5ded2;
+
+    --green-main: #15803d;
+    --green-soft: #f0fdf4;
+    --green-border: #bbf7d0;
+
+    --orange-main: #ea580c;
+    --orange-soft: #fff7ed;
+    --orange-border: #fed7aa;
+
+    --blue-main: #0284c7;
+    --blue-soft: #f0f9ff;
+    --blue-border: #bae6fd;
+
+    --purple-main: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+
+    --font-base: 'M PLUS Rounded 1c', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-num: 'Outfit', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
   body {
-    font-family: 'Inter', 'Noto Sans JP', -apple-system, sans-serif;
-    background: #080b10;
+    font-family: var(--font-base);
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 56px;
+  }
+
+  /* Top Header (matched with Komachi LP) */
+  .top-nav {
+    background: #1e293b;
     color: #f8fafc;
-    min-height: 100vh;
-    overflow-x: hidden;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f172a;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav-brand {
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .nav-pill {
+    font-size: 11px;
+    background: var(--orange-main);
+    color: #ffffff;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-weight: 800;
+  }
+  .nav-ver {
+    font-family: var(--font-num), var(--font-base);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 2px 9px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-ver:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--green-main);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+
+  .container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* Section 1: Author Intro & Value Proposition */
+  .intro-header {
+    text-align: center;
+    padding: 6px 8px 0;
+  }
+  .intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--orange-soft);
+    color: var(--orange-main);
+    border: 1.5px solid var(--orange-border);
+    padding: 5px 15px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .intro-title {
+    font-size: 27px;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .intro-lead {
+    font-size: 15.5px;
+    color: var(--text-sub);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .intro-lead strong {
+    color: #1e293b;
+    font-weight: 800;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .tag-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 9999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-warm);
+    color: var(--text-sub);
+  }
+
+  /* Featured Komachi Stage Card */
+  .komachi-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf3 100%);
+    border: 2px solid var(--orange-border);
+    border-radius: 24px;
+    padding: 28px 28px;
+    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+  .komachi-avatar-wrap {
+    width: 156px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .komachi-avatar-circle {
+    width: 144px;
+    height: 144px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: var(--orange-soft);
+    border: 2.5px solid var(--orange-border);
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.12);
   }
-
-  body::before {
-    content: '';
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background:
-      radial-gradient(ellipse 600px 400px at 20% 10%, rgba(99,102,241,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 500px 500px at 80% 80%, rgba(34,197,94,0.06) 0%, transparent 70%);
-    z-index: 0; pointer-events: none;
+  .komachi-avatar-circle img {
+    width: 94%;
+    height: 94%;
+    object-fit: contain;
   }
-
-  .container {
-    position: relative; z-index: 1;
-    width: 100%;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 16px 18px;
+  .komachi-name-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--orange-main);
   }
-
-  /* 2-Column Dashboard Layout — equal column heights */
-  .dashboard {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 14px;
-    align-items: stretch;
-  }
-
-  .left-col,
-  .right-col {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-height: 100%;
-  }
-
-  .profile-card {
+  .komachi-body {
     flex: 1;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-width: 0;
   }
-
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: linear-gradient(135deg, #6366f1, #22c55e);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 1.56rem; margin: 0 auto 8px;
-    box-shadow: 0 0 16px rgba(99,102,241,0.25);
-    animation: pulse 4s ease-in-out infinite;
+  .komachi-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green-main);
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    padding: 2px 10px;
+    border-radius: 9999px;
+    margin-bottom: 8px;
   }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 16px rgba(99,102,241,0.25); }
-    50% { box-shadow: 0 0 24px rgba(99,102,241,0.4); }
+  .komachi-heading {
+    font-size: 21px;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.35;
+    margin-bottom: 10px;
   }
-
-  .profile-card h1 { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .profile-card .tagline { font-size: 0.672rem; color: #cbd5e1; line-height: 1.45; }
-
-  .tags {
-    display: flex; flex-wrap: wrap; gap: 4px;
-    justify-content: center; margin-top: 8px;
+  .komachi-speech {
+    background: #ffffff;
+    border: 1.5px solid var(--border-warm);
+    border-radius: 16px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: var(--text-main);
+    margin-bottom: 14px;
+    line-height: 1.7;
   }
-  .tag {
-    font-size: 0.516rem; font-weight: 600; padding: 2px 7px;
-    border-radius: 100px; background: rgba(255,255,255,0.06);
-    color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);
-  }
-
-  .left-panels {
+  .komachi-benefits {
+    list-style: none;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 13.8px;
+    color: var(--text-sub);
+  }
+  .komachi-benefits li {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .komachi-benefits strong {
+    color: #1e293b;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
   }
-
-  .panel {
-    padding: 10px 12px; border-radius: 10px;
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--orange-main);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14.5px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
+    transition: transform 0.15s, box-shadow 0.15s;
   }
-  .panel h3 {
-    font-size: 0.648rem; font-weight: 700; margin-bottom: 8px;
-    display: flex; align-items: center; gap: 4px;
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
   }
-  .panel-goals h3 { color: #f59e0b; }
-  .panel-targets h3 { color: #818cf8; }
-
-  .goal-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .goal-row:last-child { margin-bottom: 0; }
-  .goal-text { font-size: 0.576rem; color: #cbd5e1; flex: 1; line-height: 1.35; }
-  .goal-bar-wrap {
-    width: 36px; height: 3px; background: rgba(255,255,255,0.08);
-    border-radius: 2px; overflow: hidden; flex-shrink: 0;
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #ffffff;
+    color: var(--green-main);
+    border: 1.5px solid var(--green-border);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background 0.15s;
   }
-  .goal-bar { height: 100%; border-radius: 2px; }
-  .bar-vam   { background: linear-gradient(90deg, #f59e0b, #ef4444); width: 88%; }
-  .bar-drift { background: linear-gradient(90deg, #22c55e, #3b82f6); width: 70%; }
-  .bar-zone4 { background: linear-gradient(90deg, #8b5cf6, #c084fc); width: 60%; }
-  .bar-chain { background: linear-gradient(90deg, #ec4899, #f43f5e); width: 50%; }
-
-  .target-list { list-style: none; }
-  .target-list li {
-    font-size: 0.576rem; color: #cbd5e1; padding: 2px 0;
-    display: flex; align-items: baseline; gap: 5px; line-height: 1.35;
+  .btn-secondary:hover {
+    background: var(--green-soft);
   }
-  .target-list .done { color: #4ade80; flex-shrink: 0; }
-  .target-list .next { color: #fbbf24; flex-shrink: 0; }
 
-  .right-col {
+  /* Section Titles */
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--orange-main);
+    letter-spacing: 0.04em;
+  }
+  .sec-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.35;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+  }
+
+  /* Section 2: 3-Step Journey Story */
+  .journey-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-card);
+    border-radius: 22px;
+    padding: 24px 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+  }
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .step-box {
+    background: var(--bg-subcard);
+    border: 1.5px solid var(--border-warm);
+    border-radius: 16px;
+    padding: 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-num {
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--orange-main);
+    background: var(--orange-soft);
+    border: 1px solid var(--orange-border);
+    align-self: flex-start;
+    padding: 1px 9px;
+    border-radius: 9999px;
+  }
+  .step-box.s2 .step-num {
+    color: var(--blue-main);
+    background: var(--blue-soft);
+    border-color: var(--blue-border);
+  }
+  .step-box.s3 .step-num {
+    color: var(--green-main);
+    background: var(--green-soft);
+    border-color: var(--green-border);
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.4;
+  }
+  .step-text {
+    font-size: 13.3px;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+  .milestones-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-warm);
+    font-size: 12.5px;
+  }
+  .ms-title {
+    font-weight: 800;
+    color: var(--text-main);
+    margin-right: 4px;
+  }
+  .ms-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-weight: 700;
+    background: var(--green-soft);
+    color: var(--green-main);
+    border: 1px solid var(--green-border);
+  }
+  .ms-badge.next {
+    background: var(--bg-subcard);
+    color: var(--text-sub);
+    border-color: var(--border-warm);
+  }
+
+  /* Section 3: 2x2 Reader-Needs Book Series Grid */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .book-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-card);
+    border-radius: 20px;
+    padding: 20px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: #d4c6b2;
+  }
+  .book-card.is-new {
+    border: 2px solid var(--orange-border);
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+  }
+  .book-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .book-badges {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .book-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 9999px;
+  }
+  .tag-purple { background: var(--purple-soft); color: var(--purple-main); border: 1px solid var(--purple-border); }
+  .tag-blue   { background: var(--blue-soft); color: var(--blue-main); border: 1px solid var(--blue-border); }
+  .tag-green  { background: var(--green-soft); color: var(--green-main); border: 1px solid var(--green-border); }
+  .tag-orange { background: var(--orange-soft); color: var(--orange-main); border: 1px solid var(--orange-border); }
+  .new-pill {
+    font-family: var(--font-num);
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--orange-main);
+    color: #ffffff;
+    padding: 1px 8px;
+    border-radius: 9999px;
+  }
+  .book-need-title {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+  .book-desc {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+  .book-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #f1ece3;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .book-read-more {
+    color: var(--orange-main);
+    font-weight: 800;
   }
 
-  .section-header {
-    display: flex; align-items: center; gap: 8px;
-    margin: 0 0 6px; font-size: 0.588rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.08em; color: #64748b;
+  /* Section 4: Note & Research Papers */
+  .note-banner {
+    background: var(--bg-card);
+    border: 1.5px solid var(--green-border);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .right-col .section-header:not(:first-child) {
-    margin-top: 8px;
+  .note-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(21, 128, 61, 0.08);
   }
-  .section-header::after {
-    content: ''; flex: 1; height: 1px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+  .note-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .note-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .note-title {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+  .note-desc {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .note-go {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--green-main);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .link-card {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px; margin-bottom: 6px; border-radius: 10px;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    text-decoration: none; color: #f8fafc;
-    transition: all 0.2s ease;
+  .papers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
-  .link-card:last-child { margin-bottom: 0; }
-  .link-card:hover, .link-card:active {
-    background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12);
-    transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  .paper-card {
+    background: var(--bg-subcard);
+    border: 1.5px solid var(--border-warm);
+    border-radius: 16px;
+    padding: 15px 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .paper-card:hover {
+    background: #ffffff;
+    border-color: #d5c7b2;
+  }
+  .paper-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .paper-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.45;
+    margin-bottom: 3px;
+  }
+  .paper-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
   }
 
-  .link-icon {
-    width: 24px; height: 24px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.87rem; flex-shrink: 0;
-  }
-  .link-info { flex: 1; min-width: 0; }
-  .link-title { font-size: 0.72rem; font-weight: 700; line-height: 1.25; }
-  .link-desc { font-size: 0.588rem; color: #94a3b8; line-height: 1.35; margin-top: 2px; }
-  .link-arrow { color: #475569; font-size: 0.66rem; flex-shrink: 0; transition: transform 0.2s; }
-  .link-card:hover .link-arrow { transform: translateX(2px); color: #cbd5e1; }
-
-  .icon-cairn { background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.1)); color: #60a5fa; }
-  .icon-belay { background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(34,197,94,0.1)); color: #4ade80; }
-  .icon-sherpa { background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(14,165,233,0.1)); color: #38bdf8; }
-  .icon-paper { background: linear-gradient(135deg, rgba(148,163,184,0.25), rgba(148,163,184,0.1)); color: #e2e8f0; }
-  .icon-art1  { background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(168,85,247,0.1)); color: #c084fc; }
-  .icon-art2  { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.1)); color: #f59e0b; }
-  .icon-art3  { background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(239,68,68,0.1)); color: #f87171; }
-  .icon-note  { background: linear-gradient(135deg, rgba(44,182,150,0.22), rgba(44,182,150,0.1)); color: #41c9b4; }
-
-  .profile-footer {
-    font-size: 0.63rem;
-    margin-top: 8px;
-    color: #38bdf8;
+  .page-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 8px;
   }
 
-  @media (max-width: 768px) {
-    body { align-items: flex-start; }
-    .dashboard {
-      grid-template-columns: 1fr;
-      gap: 12px;
+  @media (max-width: 760px) {
+    .intro-title { font-size: 22px; }
+    .komachi-stage {
+      flex-direction: column;
+      padding: 22px 18px;
+      text-align: left;
     }
-    .left-col, .right-col { min-height: auto; }
-    .profile-card { flex: none; }
-  }
-
-  @media (max-width: 480px) {
-    .left-panels {
+    .journey-grid {
       grid-template-columns: 1fr;
+    }
+    .books-grid,
+    .papers-grid {
+      grid-template-columns: 1fr;
+    }
+    .note-banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .btn-row {
+      flex-direction: column;
+    }
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
     }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-
-  <div class="dashboard">
-
-    <!-- Left Column: Profile & Stats -->
-    <div class="left-col">
-      <div class="profile-card">
-        <div class="avatar">🏔️</div>
-        <h1>Ikari Hisashi</h1>
-        <p class="tagline">温泉好きが高じて山に登り始め，運動生理学データで成長を定量化しながら山を楽しんでいます</p>
-        <div class="tags">
-          <span class="tag">♨️ 温泉</span>
-          <span class="tag">八ヶ岳</span>
-          <span class="tag">歩荷</span>
-          <span class="tag">N=1検証</span>
-          <span class="tag">火山・地質</span>
-        </div>
-        <p class="profile-footer">安全で楽しい山行ライフを！☺️</p>
-      </div>
-
-      <div class="left-panels">
-        <div class="panel panel-goals">
-          <h3>🎯 2026数値目標</h3>
-          <div class="goal-row">
-            <span class="goal-text">VAM 264→300</span>
-            <div class="goal-bar-wrap"><div class="goal-bar bar-vam"></div></div>
-          </div>
-          <div class="goal-row">
-            <span class="goal-text">ドリフト率 &lt;10%</span>
-            <div class="goal-bar-wrap"><div class="goal-bar bar-drift"></div></div>
-          </div>
-          <div class="goal-row">
-            <span class="goal-text">Zone4率 &lt;15%</span>
-            <div class="goal-bar-wrap"><div class="goal-bar bar-zone4"></div></div>
-          </div>
-          <div class="goal-row">
-            <span class="goal-text">鎖場HR +20bpm内</span>
-            <div class="goal-bar-wrap"><div class="goal-bar bar-chain"></div></div>
-          </div>
-        </div>
-
-        <div class="panel panel-targets">
-          <h3>🏔️ 山の目標</h3>
-          <ul class="target-list">
-            <li><span class="done">✅</span> 西穂・奥穂・北岳</li>
-            <li><span class="next">⚡</span> 剱岳リベンジ</li>
-            <li><span class="next">🔜</span> 前穂→北穂→奥穂</li>
-            <li><span class="next">🔜</span> 谷川 西黒尾根</li>
-            <li><span class="next">❄️</span> 冬季赤岳</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Column: Products & Books -->
-    <div class="right-col">
-      <div class="section-header s-tools">実証実験</div>
-
-      <a class="link-card d1" href="https://cairn.alpin.run/buddy" target="_blank" rel="noopener">
-        <div class="link-icon icon-cairn">📊</div>
-        <div class="link-info">
-          <div class="link-title">登山相棒AI こまち</div>
-          <div class="link-desc">GPX解析で歩行傾向・体力を可視化</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <a class="link-card d3" href="https://note.com/hisashi_ikari" target="_blank" rel="noopener">
-        <div class="link-icon icon-note">📓</div>
-        <div class="link-info">
-          <div class="link-title">note（登山と歩き方の科学・実装ログ）</div>
-          <div class="link-desc">6つの動物タイプ解説・裏側の数理モデルとAI実装ノートを公開中</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <div class="section-header s-art">書籍・論文</div>
-
-      <a class="link-card d4" href="https://github.com/ikari12/GRAD/blob/main/paper/Route_Correction_and_Variance_Decomposition_for_Aerobic_Decoupling__A_253K_Workout_Study_of_Durability_Dimensionality.pdf" target="_blank" rel="noopener">
-        <div class="link-icon icon-paper">📄</div>
-        <div class="link-info">
-          <div class="link-title">心肺デカップリング分析（論文）</div>
-          <div class="link-desc">GRAD — 25.3万件の心肺・運動データ分析（SportRxiv / GitHub）</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <a class="link-card d2" href="https://github.com/ikari12/links/blob/main/papers/Passive_Accelerometry_Sensing_of_Occupational_Lumbar_Overload_and_Gait_Symmetry_Degradation.pdf" target="_blank" rel="noopener">
-        <div class="link-icon icon-paper">🚶</div>
-        <div class="link-info">
-          <div class="link-title">骨盤加速度計による転倒歴分類ベンチマークと方法論監査（論文）</div>
-          <div class="link-desc">PhysioNet LTMM 全コホート（室内73名・自由生活71名）による被験者分離検証（GitHub）</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <a class="link-card d5" href="https://ballistic-oboe-760.notion.site/366cef9436a88089b10fc2dbccfad6f1" target="_blank" rel="noopener">
-        <div class="link-icon icon-art1">📝</div>
-        <div class="link-info">
-          <div class="link-title">心拍で壊れない身体をつくる</div>
-          <div class="link-desc">『脈拍と標高』— N=1で心拍ドリフトとCGMを検証した基礎シリーズ</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <a class="link-card d6" href="https://ballistic-oboe-760.notion.site/373cef9436a8814c979bde43e46abcd3" target="_blank" rel="noopener">
-        <div class="link-icon icon-art2">📝</div>
-        <div class="link-info">
-          <div class="link-title">後半にバテない科学</div>
-          <div class="link-desc">『Durabilityの科学』— 失速を防ぐ「第4の次元」を実走で検証</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-
-      <a class="link-card d7" href="https://ballistic-oboe-760.notion.site/Durability-2-0-9-3b5cef9436a88082be0ee583335d020f" target="_blank" rel="noopener">
-        <div class="link-icon icon-art3">📝</div>
-        <div class="link-info">
-          <div class="link-title">限界と疲労の9つのハック</div>
-          <div class="link-desc">『Durability 2.0』— 下り膝・RFD・暑熱・糖質・高尾4往復の実践編</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-    </div>
-
-
-
+<header class="top-nav">
+  <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+    <a class="nav-brand" href="https://ikari12.github.io/links/">
+      <span>🏔️ Ikari Hisashi</span>
+      <span class="nav-pill">プロフィール・案内</span>
+    </a>
+    <a class="nav-ver" href="https://cairn.alpin.run/help/animals#changelog" target="_blank" rel="noopener" title="変更履歴">12/12版</a>
   </div>
+  <a class="nav-cta" href="https://cairn.alpin.run/" target="_blank" rel="noopener">登山相棒AI こまち →</a>
+</header>
 
-</div>
+<main class="container">
+
+  <!-- 1. Author Intro & Value Proposition -->
+  <section class="intro-header">
+    <div class="intro-badge">🥾 118回の山歩き × 歩き方・運動生理の実践記録</div>
+    <h1 class="intro-title">下りで膝を痛めず，後半もバテずに<br>山を楽しく歩き続けるために</h1>
+    <p class="intro-lead">
+      <strong>錠 尚史（Ikari Hisashi）</strong> ── 温泉と山の成り立ち（地質）が好きで登山を始め，自分自身がぶつかった「急登の息切れ」「下りの膝痛」「後半の失速」を週末の山歩きと身体計測でひとつずつ検証してきました．実際に脚が残った歩き方・ペース配分・補給の工夫を，<strong>山を一緒に歩く相棒AI「こまち」</strong> と <strong>お悩み別の読み物</strong> にまとめて公開しています．
+    </p>
+    <div class="tag-row">
+      <span class="tag-chip">♨️ 下山後の温泉・地魚</span>
+      <span class="tag-chip">⛰️ 八ヶ岳・奥多摩・秩父</span>
+      <span class="tag-chip">🐾 山を一緒に歩く「こまち」開発</span>
+      <span class="tag-chip">🌋 火山・地質巡り</span>
+    </div>
+  </section>
+
+  <!-- Featured Komachi Stage -->
+  <section class="komachi-stage" aria-label="登山相棒AI こまちのご案内">
+    <div class="komachi-avatar-wrap">
+      <div class="komachi-avatar-circle">
+        <img src="assets/komachi_bust_cheer.webp" alt="登山相棒AI こまち" width="136" height="136">
+      </div>
+      <div class="komachi-name-label">登山相棒AI こまち</div>
+    </div>
+    <div class="komachi-body">
+      <span class="komachi-kicker">まずはここから・無料で体験</span>
+      <h2 class="komachi-heading">あなたの歩き方を覚えて，山では耳元の声とリズムで寄り添う相棒</h2>
+      <div class="komachi-speech">
+        「これまでの山行ログや，お家の階段10歩からあなたの歩き方の特徴をしっかり覚えるよ！ 山当日はポケットの中から，登りのペース配分と下りの小股リズムを声と木の音で見守るね🐾」
+      </div>
+      <ul class="komachi-benefits">
+        <li><span>🐾</span><span><strong>山歩きページ・おやまノート</strong>：普段お使いの地図アプリのGPXログから「6つの動物タイプ」と下りの膝負担を可視化</span></li>
+        <li><span>🗺️</span><span><strong>おやまプラン</strong>：これまでの記録をもとに，次の山で無理のないペース配分と補給の目安を予習</span></li>
+        <li><span>🎧</span><span><strong>スマホこまち</strong>：画面を見ずに耳元の声と約120テンポのリズムで，急登の息上がりと下りの着地衝撃をケア</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn-primary" href="https://cairn.alpin.run/" target="_blank" rel="noopener">スマホこまち 案内ページを見る →</a>
+        <a class="btn-secondary" href="https://cairn.alpin.run/karte/lite" target="_blank" rel="noopener">手持ちのGPXで動物タイプを見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. My 3-Step Transformation -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-label">MY JOURNEY</span>
+      <h2 class="sec-title">なぜ「歩き方とペースの相棒」をつくっているのか</h2>
+      <p class="sec-desc">根性や気合ではなく，しくみを知って歩き方を少し変えるだけで，登れる山の幅と翌日の楽さが大きく変わりました．</p>
+    </div>
+    <div class="journey-card">
+      <div class="journey-grid">
+        <div class="step-box s1">
+          <span class="step-num">STEP 1｜きっかけ</span>
+          <div class="step-title">温泉・地質巡りから登山へ，そして膝痛とバテの壁</div>
+          <p class="step-text">火山や渓谷の成り立ちと下山後の温泉が楽しくて山に通い始めたものの，急登での心拍急上昇，下り1,000 mでの右膝痛，悪天撤退に何度も悩まされました．</p>
+        </div>
+        <div class="step-box s2">
+          <span class="step-num">STEP 2｜山での検証</span>
+          <div class="step-title">講習で基礎を学び，毎週の山で心拍・呼吸・着地を計測</div>
+          <p class="step-text">外岩・室内講習で3点支持を学び直し，心拍計と腰の動き計測でペースや補給を検証．厳冬期の赤岳（2年連続）や奥穂高岳・北岳・剱岳・日帰り37 km完歩へ繋がりました．</p>
+        </div>
+        <div class="step-box s3">
+          <span class="step-num">STEP 3｜こまちへ凝縮</span>
+          <div class="step-title">誰でも明日の山で再現できる「声とリズム」の形へ</div>
+          <p class="step-text">「腹式呼吸で同じ登りペースの心拍 −13.5 bpm」「小股リズムで下りの着地衝撃 −29.5%」など，帰りの電車まで脚が残った工夫を「こまち」と読み物に込めています．</p>
+        </div>
+      </div>
+      <div class="milestones-bar">
+        <span class="ms-title">🏔️ 歩んできた山と次の目標：</span>
+        <span class="ms-badge">✅ 西穂高岳・奥穂高岳・北岳</span>
+        <span class="ms-badge">✅ 剱岳（別山尾根）</span>
+        <span class="ms-badge">✅ 厳冬期・赤岳（2年連続）</span>
+        <span class="ms-badge">✅ 外秩父 日帰り37km</span>
+        <span class="ms-badge next">🔜 前穂→北穂→奥穂 / 谷川岳・西黒尾根</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reader-Needs 4 Notion Books (2x2 Grid, never breaks layout) -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-label">PRACTICAL GUIDES</span>
+      <h2 class="sec-title">お悩みから読める「壊れず歩く登山科学」シリーズ（全4編）</h2>
+      <p class="sec-desc">山での失敗と成功の記録を，気になるお悩みごとに物語形式で読める無料の連載ブックにまとめています．</p>
+    </div>
+
+    <div class="books-grid">
+      <a class="book-card is-new" href="https://ballistic-oboe-760.notion.site/434cef9436a881a78ef6dc7ad4ee33ab" target="_blank" rel="noopener">
+        <div class="book-top">
+          <div class="book-badges">
+            <span class="new-pill">NEW</span>
+            <span class="book-tag tag-orange">最新編｜歩き方・呼吸・下りの膝</span>
+          </div>
+          <h3 class="book-need-title">下りで膝を痛めず，帰りの電車まで脚を残したい方へ</h3>
+          <p class="book-desc">小股120テンポでの着地衝撃 −29.5%，同じ登りペースで心拍が 13.5 bpm 下がった腹式呼吸，帰りの舗装路の油断までを辿る最新実践編．</p>
+        </div>
+        <div class="book-footer">
+          <span>『歩き方と着地リズムの科学』（全8章）</span>
+          <span class="book-read-more">読む →</span>
+        </div>
+      </a>
+
+      <a class="book-card" href="https://ballistic-oboe-760.notion.site/366cef9436a88089b10fc2dbccfad6f1" target="_blank" rel="noopener">
+        <div class="book-top">
+          <div class="book-badges">
+            <span class="book-tag tag-purple">基礎編｜心拍とペース配分</span>
+          </div>
+          <h3 class="book-need-title">急登で息が上がらず，余裕を持って登りたい方へ</h3>
+          <p class="book-desc">なぜ前半に頑張るほど後半に足が止まるのか．心拍数を目安にしたペース配分と，平日の荷物歩きによる基礎体力づくりの入門シリーズ．</p>
+        </div>
+        <div class="book-footer">
+          <span>『脈拍と標高』（全19章＋付録）</span>
+          <span class="book-read-more">読む →</span>
+        </div>
+      </a>
+
+      <a class="book-card" href="https://ballistic-oboe-760.notion.site/373cef9436a8814c979bde43e46abcd3" target="_blank" rel="noopener">
+        <div class="book-top">
+          <div class="book-badges">
+            <span class="book-tag tag-blue">実践編 1｜後半の持久力</span>
+          </div>
+          <h3 class="book-need-title">長時間の山歩きで，後半のバテや失速を防ぎたい方へ</h3>
+          <p class="book-desc">歩き始めて数時間後に突然やってくる失速のしくみと，最後まで粘り強く歩き切るための「疲れてからの強さ」の育て方を解説．</p>
+        </div>
+        <div class="book-footer">
+          <span>『後半にバテない科学』（全7章＋付録）</span>
+          <span class="book-read-more">読む →</span>
+        </div>
+      </a>
+
+      <a class="book-card" href="https://ballistic-oboe-760.notion.site/Durability-2-0-9-3b5cef9436a88082be0ee583335d020f" target="_blank" rel="noopener">
+        <div class="book-top">
+          <div class="book-badges">
+            <span class="book-tag tag-green">実践編 2｜暑さ・補給・回復</span>
+          </div>
+          <h3 class="book-need-title">夏の暑さ・岩場の緊張・翌週に残る疲れを減らしたい方へ</h3>
+          <p class="book-desc">シャリバテを防ぐ糖質補給，猛暑で頭がぼーっとする対策，高所のドキドキを抑える呼吸と撤退基準，疲れを抜く「回復3日ルール」．</p>
+        </div>
+        <div class="book-footer">
+          <span>『限界と疲労の9つの工夫』（全9章）</span>
+          <span class="book-read-more">読む →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Note & Academic Papers -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-label">ARTICLES &amp; RESEARCH</span>
+      <h2 class="sec-title">日々の検証ノート（note）と裏付けの研究論文</h2>
+    </div>
+
+    <a class="note-banner" href="https://note.com/hisashi_ikari" target="_blank" rel="noopener">
+      <div class="note-left">
+        <div class="note-icon">📓</div>
+        <div>
+          <div class="note-title">note｜3分で読める「お山歩きのヒント」と山行検証ノート</div>
+          <p class="note-desc">「登山の疲れは何日で抜ける？」「登山ログから分かる6つの動物タイプ」「お家の階段10段チェック」「下山後の温泉とご当地ごはんから山を探す話」など，テーマ別に公開しています．</p>
+        </div>
+      </div>
+      <span class="note-go">note を見る →</span>
+    </a>
+
+    <div class="papers-grid">
+      <a class="paper-card" href="https://github.com/ikari12/GRAD/blob/main/paper/Route_Correction_and_Variance_Decomposition_for_Aerobic_Decoupling__A_253K_Workout_Study_of_Durability_Dimensionality.pdf" target="_blank" rel="noopener">
+        <div class="paper-icon">📄</div>
+        <div>
+          <div class="paper-title">地形による心拍の歪みを補正する持久力分析（英語論文）</div>
+          <p class="paper-desc">25.3万件の運動データから地形要因（82%）を分離し，純粋な後半の心肺持久力を評価した研究（SportRxiv / GitHub）</p>
+        </div>
+      </a>
+
+      <a class="paper-card" href="https://github.com/ikari12/links/blob/main/papers/Passive_Accelerometry_Sensing_of_Occupational_Lumbar_Overload_and_Gait_Symmetry_Degradation.pdf" target="_blank" rel="noopener">
+        <div class="paper-icon">🚶</div>
+        <div>
+          <div class="paper-title">腰の加速度計測による歩き方の対称性・転倒リスク評価（英語論文）</div>
+          <p class="paper-desc">公開臨床データ（PhysioNet LTMM 室内73名・日常71名）を用いた歩行評価と方法論監査（GitHub）</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    安全で楽しいお山歩きライフを！ 🐾 Ikari Hisashi（12/12版）
+  </footer>
+
+</main>
+
 </body>
 </html>
